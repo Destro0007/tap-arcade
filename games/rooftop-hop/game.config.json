@@ -1,0 +1,35 @@
+{
+  "title": "Rooftop Hop",
+  "template": "hop-runner",
+  "theme": "Ice",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#cfe9ff",
+    "bgBottom": "#5b8fd6",
+    "accent": "#1d3557",
+    "accent2": "#e63946",
+    "text": "#0b2545",
+    "player": "#e63946",
+    "star": "#ffd166",
+    "orbit": "#0b254544",
+    "planets": [
+      "#457b9d",
+      "#a8dadc",
+      "#1d3557",
+      "#f1faee"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}

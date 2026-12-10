@@ -1,0 +1,35 @@
+{
+  "title": "Puff Fit",
+  "template": "fit-bubble",
+  "theme": "Candy",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#ffd6e8",
+    "bgBottom": "#c9a0ff",
+    "accent": "#ff4d8d",
+    "accent2": "#4dd2ff",
+    "text": "#3a0a2a",
+    "player": "#ff4d8d",
+    "star": "#fff176",
+    "orbit": "#3a0a2a44",
+    "planets": [
+      "#ff8fab",
+      "#80ffdb",
+      "#ffd166",
+      "#b388ff"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}

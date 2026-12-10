@@ -1,0 +1,14 @@
+{
+  "name": "game-factory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "10 original one-tap HTML5 games + a free workflow to make, package and publish them with ads.",
+  "scripts": {
+    "list": "node tools/new-game.js --list",
+    "dev": "node tools/serve.js",
+    "build": "node tools/build.js --all",
+    "covers": "node tools/covers.js --all",
+    "hub": "node tools/hub.js"
+  },
+  "license": "UNLICENSED"
+}

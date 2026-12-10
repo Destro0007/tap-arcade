@@ -1,0 +1,36 @@
+{
+  "title": "Orbit Leap",
+  "template": "orbit-hop",
+  "theme": "Space",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#0b1026",
+    "bgBottom": "#2b1055",
+    "accent": "#66ccff",
+    "accent2": "#ffcc66",
+    "text": "#ffffff",
+    "player": "#ffffff",
+    "star": "#ffd84d",
+    "orbit": "#ffffff55",
+    "planets": [
+      "#ff6b6b",
+      "#feca57",
+      "#48dbfb",
+      "#1dd1a1",
+      "#a29bfe"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}

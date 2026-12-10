@@ -1,0 +1,35 @@
+{
+  "title": "Sort Drop",
+  "template": "color-sort",
+  "theme": "Mint",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#e8fff6",
+    "bgBottom": "#9ee6cf",
+    "accent": "#ff6f59",
+    "accent2": "#3a86ff",
+    "text": "#123c33",
+    "player": "#123c33",
+    "star": "#ffbe0b",
+    "orbit": "#123c3344",
+    "planets": [
+      "#ff6f59",
+      "#3a86ff",
+      "#8338ec",
+      "#06d6a0"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Lane Flip Rush",
+  "template": "lane-flip",
+  "theme": "Neon",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#05010f",
+    "bgBottom": "#1a0033",
+    "accent": "#00f5d4",
+    "accent2": "#f15bb5",
+    "text": "#ffffff",
+    "player": "#fee440",
+    "star": "#fee440",
+    "orbit": "#00f5d455",
+    "planets": [
+      "#f15bb5",
+      "#9b5de5",
+      "#00bbf9",
+      "#00f5d4"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}

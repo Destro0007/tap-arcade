@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<!--PORTAL_SDK-->
+<script src="ads.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="score">0</div>
+  <div id="sub"></div>
+</div>
+<button id="mute" class="icon" aria-label="Mute">🔊</button>
+
+<div id="menu" class="panel">
+  <h1 id="title">{{TITLE}}</h1>
+  <p id="tagline"></p>
+  <button id="play" class="big">Play</button>
+  <button id="daily" class="big alt">Daily challenge</button>
+  <p id="stats"></p>
+  <div id="skins"></div>
+</div>
+
+<div id="over" class="panel hidden">
+  <h2 id="overTitle">Game over</h2>
+  <p id="overScore"></p>
+  <p id="overInfo"></p>
+  <button id="revive" class="big alt">▶ Watch ad to continue</button>
+  <button id="retry" class="big">Play again</button>
+  <button id="home" class="small">Menu</button>
+</div>
+
+<div id="loading">Loading…</div>
+<script src="mode.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>

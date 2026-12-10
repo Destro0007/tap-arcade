@@ -1,0 +1,35 @@
+# Publishes site/ to GitHub Pages every day at 06:00 India time (00:30 UTC),
+# so the next game in release.json goes live automatically.
+# One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
+name: Daily release
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/hub.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

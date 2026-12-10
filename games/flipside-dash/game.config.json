@@ -1,0 +1,35 @@
+{
+  "title": "Flipside Dash",
+  "template": "gravity-flip",
+  "theme": "Retro",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#1b1b2f",
+    "bgBottom": "#162447",
+    "accent": "#e43f5a",
+    "accent2": "#f9d342",
+    "text": "#ffffff",
+    "player": "#f9d342",
+    "star": "#f9d342",
+    "orbit": "#ffffff44",
+    "planets": [
+      "#e43f5a",
+      "#1f4068",
+      "#4ecca3",
+      "#f9d342"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}

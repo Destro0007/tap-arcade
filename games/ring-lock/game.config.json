@@ -1,0 +1,35 @@
+{
+  "title": "Ring Lock",
+  "template": "lock-ring",
+  "theme": "Sunset",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#2d1b4e",
+    "bgBottom": "#ff7e5f",
+    "accent": "#feb47b",
+    "accent2": "#ffffff",
+    "text": "#ffffff",
+    "player": "#ffffff",
+    "star": "#fff3b0",
+    "orbit": "#ffffff55",
+    "planets": [
+      "#ff5e62",
+      "#ffb88c",
+      "#6a82fb",
+      "#fc5c7d"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}

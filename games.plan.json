@@ -1,0 +1,52 @@
+[
+ {
+  "template": "orbit-hop",
+  "title": "Orbit Leap",
+  "theme": "Space"
+ },
+ {
+  "template": "lane-flip",
+  "title": "Lane Flip Rush",
+  "theme": "Neon"
+ },
+ {
+  "template": "gravity-flip",
+  "title": "Flipside Dash",
+  "theme": "Retro"
+ },
+ {
+  "template": "float-up",
+  "title": "Bubble Drift",
+  "theme": "Ocean"
+ },
+ {
+  "template": "lock-ring",
+  "title": "Ring Lock",
+  "theme": "Sunset"
+ },
+ {
+  "template": "fit-bubble",
+  "title": "Puff Fit",
+  "theme": "Candy"
+ },
+ {
+  "template": "color-sort",
+  "title": "Sort Drop",
+  "theme": "Mint"
+ },
+ {
+  "template": "shield-spin",
+  "title": "Core Guard",
+  "theme": "Lava"
+ },
+ {
+  "template": "drop-catch",
+  "title": "Crate Swing",
+  "theme": "Forest"
+ },
+ {
+  "template": "hop-runner",
+  "title": "Rooftop Hop",
+  "theme": "Ice"
+ }
+]

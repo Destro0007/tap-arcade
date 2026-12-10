@@ -1,0 +1,35 @@
+{
+  "title": "Crate Swing",
+  "template": "drop-catch",
+  "theme": "Forest",
+  "author": "Your Name",
+  "tagline": "",
+  "palette": {
+    "bgTop": "#06140c",
+    "bgBottom": "#1e3d2a",
+    "accent": "#c6f68d",
+    "accent2": "#ffe066",
+    "text": "#f1ffe7",
+    "player": "#ffe066",
+    "star": "#c6f68d",
+    "orbit": "#c6f68d44",
+    "planets": [
+      "#7bc950",
+      "#4e9f3d",
+      "#d8e9a8",
+      "#a3c4bc"
+    ]
+  },
+  "difficulty": {},
+  "ads": {
+    "interstitialEveryNRuns": 3,
+    "minSecondsBetween": 60
+  },
+  "sfx": {},
+  "portals": {
+    "gamedistribution": {
+      "gameId": ""
+    }
+  },
+  "notes": "difficulty: override any number from the template's mode.js defaults. tagline empty = template default. sfx is filled by tools/fetch-assets.js."
+}
