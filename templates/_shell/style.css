@@ -29,3 +29,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   align-items: center; justify-content: center; font-size: 11px; color: #fff; font-weight: 700; }
 #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
   background: #000; font-size: 22px; z-index: 50; }
+.big.share { background: #25d366; color: #062; }
+#challenge { background: #0007; padding: 8px 16px; border-radius: 12px; font-weight: 700; }
+#shareMsg { font-size: 14px; max-width: 320px; word-break: break-all; }
+#nameIn { font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 999px; border: 0; width: 240px; text-align: center; }

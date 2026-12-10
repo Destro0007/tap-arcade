@@ -31,7 +31,7 @@
   function save(k, v) { try { localStorage.setItem(SLUG + ":" + k, JSON.stringify(v)); } catch (e) {} }
   var store = {
     best: load("best", 0), stars: load("stars", 0), muted: load("muted", false), skin: load("skin", 0),
-    streak: load("streak", 0), lastDaily: load("lastDaily", ""), dailyBest: load("dailyBest", { day: "", score: 0 }),
+    streak: load("streak", 0), name: load("name", ""), lastDaily: load("lastDaily", ""), dailyBest: load("dailyBest", { day: "", score: 0 }),
   };
 
   function mulberry(seed) {
@@ -46,6 +46,35 @@
   function dayStr(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function today() { return dayStr(new Date()); }
   function yesterday() { return dayStr(new Date(Date.now() - 864e5)); }
+
+  // ---------- viral: "beat my score" links (only on your own site; portals forbid outside links) ----------
+  var canShare = window.__PORTAL__ === "web" || window.__PORTAL__ === "mock";
+  var qs = location.search;
+  var beat = +((/[?&]beat=(\d{1,5})/.exec(qs) || [])[1] || 0);
+  var from = decodeURIComponent((/[?&]from=([^&]{1,40})/.exec(qs) || [])[1] || "").replace(/[^\p{L}\p{N} _.-]/gu, "").slice(0, 16);
+  function pageUrl() {
+    var href = location.href;
+    try { if (window.top !== window && window.top.location.href) href = window.top.location.href; } catch (e) {}
+    return href.split("?")[0].split("#")[0];
+  }
+  function shareText() {
+    var title = C.title || "this game";
+    if (daily) return title + " daily challenge " + today() + ": " + score + " points 🔥" + store.streak + "\nCan you beat it? ";
+    return "I scored " + score + " in " + title + "! 🏆 Can you beat me? ";
+  }
+  function doShare() {
+    var url = pageUrl() + "?beat=" + score + (store.name ? "&from=" + encodeURIComponent(store.name) : "");
+    var text = shareText();
+    var msg = $("shareMsg");
+    function fallback() {
+      var full = text + url;
+      var done = function () { msg.textContent = "Copied! Paste it in WhatsApp, Instagram or anywhere."; msg.classList.remove("hidden"); };
+      try { navigator.clipboard.writeText(full).then(done, function () { msg.textContent = full; msg.classList.remove("hidden"); }); }
+      catch (e) { msg.textContent = full; msg.classList.remove("hidden"); }
+    }
+    if (navigator.share) navigator.share({ title: C.title, text: text, url: url }).catch(function (e) { if (e && e.name !== "AbortError") fallback(); });
+    else fallback();
+  }
 
   // ---------- audio ----------
   var AC = null, master = null, samples = {};
@@ -168,10 +197,13 @@
       info = "Today's daily best: " + store.dailyBest.score + " · 🔥 " + store.streak + "-day streak<br>" + info;
     }
     setTimeout(function () {
-      $("overTitle").textContent = newBest ? "New best!" : "Game over";
+      $("overTitle").textContent = beat && score > beat ? "You beat " + (from || "your friend") + "! 🎉" : (newBest ? "New best!" : "Game over");
       $("overScore").textContent = "Score " + score + "  ·  Best " + store.best;
       $("overInfo").innerHTML = info + nextSkinText();
       $("revive").classList.toggle("hidden", revived || !Ads.hasRewarded || !M.revive);
+      $("share").classList.toggle("hidden", !canShare || score < 1);
+      $("nameIn").classList.toggle("hidden", !canShare || score < 1); $("nameIn").value = store.name;
+      $("shareMsg").classList.add("hidden");
       show("over");
     }, 650);
   }
@@ -193,7 +225,8 @@
     shake *= 0.9;
     $("score").textContent = score;
     if (hintT > 0) hintT -= dt;
-    $("sub").textContent = (hintT > 0 && state === "play") ? (C.tagline || M.tagline || "") : api.hud || (daily ? "Daily challenge" : (combo > 4 ? "Combo x" + combo : ""));
+    $("sub").textContent = (hintT > 0 && state === "play") ? (C.tagline || M.tagline || "") : api.hud ||
+      (beat && state === "play" ? (score > beat ? "Beat " + beat + " ✅" : "Target " + beat) : "") || (daily ? "Daily challenge" : (combo > 4 ? "Combo x" + combo : ""));
   }
   function draw() {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -233,6 +266,7 @@
     return next ? "<br>Next colour unlocks at ★ " + next.cost : "";
   }
   function renderMenu() {
+    if (beat) { $("challenge").textContent = "🏆 " + (from || "A friend") + " scored " + beat + ". Can you beat it?"; $("challenge").classList.remove("hidden"); }
     var lines = ["Best " + store.best + " · ★ " + store.stars];
     if (store.streak > 0) lines.push((store.lastDaily === today() ? "✅ Daily done" : "🎯 Daily ready") + " · 🔥 " + store.streak + "-day streak");
     $("stats").innerHTML = lines.join("<br>");
@@ -253,6 +287,9 @@
   bind("retry", function () { var d = daily; hide("over"); Ads.maybeInterstitial().then(function () { start(d); }); });
   bind("home", function () { hide("over"); state = "menu"; newRun(false); $("hud").classList.add("hidden"); show("menu"); });
   bind("revive", revive);
+  bind("share", doShare);
+  $("nameIn").addEventListener("input", function () { store.name = this.value.replace(/[^\p{L}\p{N} _.-]/gu, "").slice(0, 16); save("name", store.name); });
+  $("nameIn").addEventListener("pointerdown", function (e) { e.stopPropagation(); });
   bind("mute", function () { audioInit(); setMuted(!store.muted); });
 
   function toWorld(e) {

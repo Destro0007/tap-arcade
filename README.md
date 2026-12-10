@@ -32,7 +32,7 @@ Every game shares these features (in `templates/_shell/`):
 ```bash
 node tools/serve.js                 # open http://localhost:8080 and play all 10 (fake ads)
 node tools/build.js --all           # builds every game for every portal -> dist/zips/*.zip
-node tools/covers.js --all          # cover images 1920x1080, 800x1200, 800x800 -> dist/covers/
+node tools/covers.js --all          # cover images 1920x1080, 800x1200, 800x800 -> dist/covers/, link previews -> games/*/og.png
 ```
 
 The zips in `dist/zips/` are ready to upload. Use `<game>-crazygames.zip` for CrazyGames, `-poki.zip` for Poki, `-gamedistribution.zip` for GameDistribution, and `-web.zip` for itch.io or your own site.
@@ -79,11 +79,15 @@ Each build warns about: no `index.html` at the root, more than 1,500 files, more
 `.github/workflows/daily.yml` rebuilds and publishes the site **every day at 6:00 AM India time** on **GitHub Pages** (free):
 1. Create a free GitHub account and a **public** repository, then upload this folder.
 2. Go to **Settings → Pages → Source: GitHub Actions**.
-3. The site goes live at `https://<your-username>.github.io/<repo>/` and updates itself daily.
+3. The site goes live at `https://destro0007.github.io/tap-arcade/` and updates itself daily. If you rename the repository, change `siteUrl` in `release.json`.
 
 After 10 days all 10 games are out. To keep the daily drops going, add variants (`new-game.js` with a new theme) and append them to `release.json`. Every game's Daily Challenge also changes every day by itself.
 
-**Ads on your own site:** GitHub Pages can't show Google AdSense, which needs your own domain and approval. The free way to earn there: when a game is live on GameDistribution, put its embed link in `game.config.json → portals.gamedistribution.embedUrl`. The hub then shows that version, and its GameDistribution ads count toward your earnings.
+**Ads on your own site:**
+1. **GameDistribution embeds (free, works on github.io):** when a game is approved on GameDistribution, put its embed link in `game.config.json → portals.gamedistribution.embedUrl`. The site then shows that version, and its ads earn money for your GameDistribution account.
+2. **Google AdSense (later):** AdSense needs approval and a site on your own domain. A `.com` costs about ₹800 a year, or about ₹100 for some `.in`/`.xyz` offers. Once you're approved, put `ca-pub-…` and a slot ID in `release.json → adsense`. Ad boxes then appear on the home page only, never over a game, and `ads.txt` is created automatically.
+
+**Viral features:** "Challenge a friend" sharing, "beat my score" links, daily-challenge result sharing, and big link previews. See **MARKETING.md** for those plus a daily posting plan with ready-made captions for every game.
 
 See **PUBLISHING_GUIDE_INDIA.md** for the step-by-step publishing and payment guide.
 
