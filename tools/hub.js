@@ -49,6 +49,7 @@ const card = (c, big) => `<a class="card${big ? " big" : ""}" href="${c.slug}.ht
 <span class="dot" style="background:${c.p.accent}"></span><b>${esc(c.title)}</b><small>${esc(c.desc)}</small>${big ? '<em>NEW TODAY · play the daily challenge</em>' : ""}</a>`;
 fs.writeFileSync(path.join(SITE, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(rel.siteTitle)}</title>
+<meta name="claude:search" content="An arcade website of small one-tap browser games, with a featured new game and a grid of game cards. Each game has a daily challenge, streaks and unlockable colours. Similar to hyper-casual mobile games.">
 <meta name="description" content="${esc(rel.siteTagline)}">
 <style>body{margin:0;font-family:system-ui,sans-serif;background:#0d0f1a;color:#fff}header{padding:24px 16px 8px;text-align:center}
 h1{margin:0;font-size:34px}p{opacity:.8}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:16px;max-width:1100px;margin:auto}
