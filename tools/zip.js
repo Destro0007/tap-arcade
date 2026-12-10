@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 
+const DOS_DATE = ((2026 - 1980) << 9) | (1 << 5) | 1; // fixed date keeps zips reproducible
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
@@ -34,13 +35,13 @@ function zipDir(srcDir, outFile) {
     const crc = crc32(data);
     const h = Buffer.alloc(30);
     h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0x0800, 6);
-    h.writeUInt16LE(8, 8); h.writeUInt32LE(0, 10); h.writeUInt32LE(crc, 14);
+    h.writeUInt16LE(8, 8); h.writeUInt16LE(0, 10); h.writeUInt16LE(DOS_DATE, 12); h.writeUInt32LE(crc, 14);
     h.writeUInt32LE(comp.length, 18); h.writeUInt32LE(data.length, 22);
     h.writeUInt16LE(nameBuf.length, 26); h.writeUInt16LE(0, 28);
     locals.push(h, nameBuf, comp);
     const c = Buffer.alloc(46);
     c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6);
-    c.writeUInt16LE(0x0800, 8); c.writeUInt16LE(8, 10); c.writeUInt32LE(0, 12);
+    c.writeUInt16LE(0x0800, 8); c.writeUInt16LE(8, 10); c.writeUInt16LE(0, 12); c.writeUInt16LE(DOS_DATE, 14);
     c.writeUInt32LE(crc, 16); c.writeUInt32LE(comp.length, 20); c.writeUInt32LE(data.length, 24);
     c.writeUInt16LE(nameBuf.length, 28); c.writeUInt32LE(offset, 42);
     centrals.push(c, nameBuf);
