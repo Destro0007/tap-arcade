@@ -92,4 +92,11 @@ Games built with original code and art. Asset credits are in each game's CREDITS
 ${shareJs(rel.siteTitle + " – a new free one-tap game every day")}</body></html>`);
 if (adsOn) fs.writeFileSync(path.join(SITE, "ads.txt"), `google.com, ${ads.client.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 fs.writeFileSync(path.join(SITE, ".nojekyll"), "");
+// Free search traffic: tell Google/Bing which pages exist.
+if (siteUrl) {
+  const day = today.toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(SITE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    ["", ...released.map((s) => `${s}.html`)].map((u) => `<url><loc>${siteUrl}${u}</loc><lastmod>${day}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+  fs.writeFileSync(path.join(SITE, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`);
+}
 console.log(`site/ built: ${released.length} of ${rel.order.length} games released (day ${daysIn + 1}). Newest: ${newest ? newest.title : "none"}${adsOn ? " · AdSense on" : ""}`);

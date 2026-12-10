@@ -12,6 +12,10 @@ Ads pay per player, so more players means more money. Here's how the project bri
 
 On CrazyGames, Poki and GameDistribution, the share button is switched off automatically because those portals forbid links to outside sites. There, the daily challenge and streak bring people back instead.
 
+## Automatic daily Short (0 minutes a day)
+
+The **Daily Short** GitHub workflow now records, edits and posts a Short every morning by itself (YouTube, Telegram, Discord). Set it up once with **promo/SETUP.md**. The manual plan below is still useful for Instagram and WhatsApp: download the day's video from the repo's **Releases**.
+
 ## Daily posting plan (15 minutes a day)
 
 1. **Record**: use your phone's screen recorder to record 20 seconds of today's game, with a near-miss and a high score.

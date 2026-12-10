@@ -89,6 +89,8 @@ After 10 days all 10 games are out. To keep the daily drops going, add variants 
 
 **Viral features:** "Challenge a friend" sharing, "beat my score" links, daily-challenge result sharing, and big link previews. See **MARKETING.md** for those plus a daily posting plan with ready-made captions for every game.
 
+**Daily Shorts on autopilot:** `.github/workflows/promo.yml` runs every day at 7:00 AM India time. A bot plays today's daily-challenge level, records a vertical Short with music and the site link (`tools/promo.js`), and posts it to YouTube Shorts, Telegram and Discord (`tools/post.js`). One-time setup from a phone: **promo/SETUP.md**. Try it locally: `node tools/promo.js` (needs Playwright + ffmpeg) → `dist/promo/short.mp4`.
+
 See **PUBLISHING_GUIDE_INDIA.md** for the step-by-step publishing and payment guide.
 
 ## Folder map
