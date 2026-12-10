@@ -40,7 +40,7 @@ for (const slug of released) {
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cfg.title)}: play free online</title>
 <meta name="description" content="${esc(tpl.description)} Free, no download, daily challenge.">
 <style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:calc(100% - 36px)}a{color:#fff;font:15px system-ui;display:block;height:36px;line-height:36px;padding:0 12px;background:#111;text-decoration:none}</style>
-</head><body><a href="./">← All games</a><iframe src="${esc(embed || `play/${slug}/`)}" allow="autoplay; fullscreen" allowfullscreen></iframe></body></html>`);
+</head><body><a href="index.html">← All games</a><iframe src="${esc(embed || `play/${slug}/`)}" allow="autoplay; fullscreen" allowfullscreen></iframe></body></html>`);
   cards.push({ slug, title: cfg.title, desc: tpl.description, p: cfg.palette });
 }
 const newest = cards[cards.length - 1];
