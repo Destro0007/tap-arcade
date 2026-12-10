@@ -1,0 +1,102 @@
+# Daily free promotion, fully automatic.
+# Every day at 07:00 India time (after the 06:00 game release) this:
+#   1. makes a vertical Short: a bot plays TODAY'S daily-challenge level of the day's game
+#      (tools/promo.js), with hook text, the site link, an end card, original music;
+#   2. posts it to YouTube Shorts / Telegram / Discord (tools/post.js), each only if its
+#      secrets are set (Settings -> Secrets and variables -> Actions);
+#   3. keeps the MP4 as a GitHub Release "promo-YYYY-MM-DD" so you can also share it from
+#      your phone (WhatsApp Status, Instagram Reels). Releases older than 14 days are deleted.
+# It runs at most once per day (the release is the marker). Run it by hand from the
+# Actions tab: "Daily Short" -> Run workflow (tick "force" to post again today).
+# One-time setup: promo/SETUP.md
+name: Daily Short
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Game to feature (blank = today's game)"
+        required: false
+        default: ""
+      force:
+        description: "Post even if today's Short was already posted"
+        type: boolean
+        default: false
+      dry:
+        description: "Only make the video, don't post anywhere"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: promo
+  cancel-in-progress: false
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Already posted today?
+        id: day
+        run: |
+          d=$(TZ=Asia/Kolkata date +%F)
+          echo "date=$d" >> "$GITHUB_OUTPUT"
+          if gh release view "promo-$d" >/dev/null 2>&1 && [ "${{ inputs.force }}" != "true" ] && [ "${{ inputs.dry }}" != "true" ]; then
+            echo "Already posted promo-$d. Use Run workflow with force to post again."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install ffmpeg + headless Chromium
+        if: steps.day.outputs.skip != 'true'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npm i --no-save --no-audit --no-fund playwright@1.63
+          npx playwright install --with-deps chromium
+      - name: Make today's Short
+        if: steps.day.outputs.skip != 'true'
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: node tools/promo.js --date "${{ steps.day.outputs.date }}" ${SLUG:+--slug "$SLUG"}
+      - name: Post it
+        if: steps.day.outputs.skip != 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node tools/post.js ${{ inputs.dry && '--dry' || '' }}
+      - name: Keep the daily schedule alive
+        # GitHub pauses scheduled workflows in public repos after 60 days without a commit.
+        # This writes a tiny file once every ~45 days so the automation never stops.
+        if: github.event_name == 'schedule'
+        run: |
+          last=$(git log -1 --format=%ct); now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 45 ]; then
+            date -u +%F > promo/keepalive.txt
+            git config user.name "github-actions[bot]"; git config user.email "41898899+github-actions[bot]@users.noreply.github.com"
+            git add promo/keepalive.txt && git commit -m "Keep daily automation active" && git push
+          fi
+      - name: Save the video as a release (download it on your phone)
+        if: always() && steps.day.outputs.skip != 'true' && hashFiles('dist/promo/short.mp4') != ''
+        run: |
+          d="${{ steps.day.outputs.date }}"
+          tag="promo-$d"; [ "${{ inputs.dry }}" = "true" ] && tag="promo-$d-test"
+          title=$(node -p "require('./dist/promo/meta.json').title")
+          node -p "const m=require('./dist/promo/meta.json');m.caption+'\n\n---\nYouTube title: '+m.title+'\n\n'+m.description" > notes.md
+          [ -f dist/promo/posted.json ] && node -p "require('./dist/promo/posted.json').map(r=>'- '+r.name+': '+r.status+' '+(r.url||'')+' '+(r.note||'')).join('\n')" >> notes.md
+          mv dist/promo/short.mp4 "dist/promo/$tag.mp4"
+          gh release delete "$tag" --cleanup-tag -y 2>/dev/null || true
+          gh release create "$tag" "dist/promo/$tag.mp4" dist/promo/thumb.jpg --title "$title" --notes-file notes.md --latest=false
+          old=$(date -d "$d -14 days" +%F)
+          gh release list --limit 100 --json tagName -q '.[].tagName' | grep '^promo-' | while read t; do
+            td=$(echo "$t" | cut -c7-16); [ "$td" \< "$old" ] && gh release delete "$t" --cleanup-tag -y || true
+          done

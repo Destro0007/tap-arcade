@@ -1,0 +1,16 @@
+{
+  "_help": "Text used by tools/promo.js for the daily Short. hooks = big text in the first seconds (one is picked per day). Edit freely.",
+  "common": ["shorts", "webgame", "browsergame", "onetap", "dailychallenge", "indiegame", "playfree"],
+  "games": {
+    "orbit-leap": { "hooks": ["Tap at the PERFECT moment 🪐", "One tap. Planet to planet.", "Don't miss the orbit 😬"], "caption": "One tap to jump between planets.", "tags": ["space", "satisfying"] },
+    "lane-flip-rush": { "hooks": ["Left. Right. Left. DON'T BLINK", "Two lanes. Zero mercy.", "How long can you last? ⚡"], "caption": "Two lanes, zero mercy. Tap to swap lanes and grab the stars.", "tags": ["reflex", "mobilegame"] },
+    "flipside-dash": { "hooks": ["Gravity is optional 🙃", "Tap to flip the world", "Ceiling or floor? 🤔"], "caption": "Tap to flip to the ceiling. Sounds easy…", "tags": ["gaming", "challenge"] },
+    "bubble-drift": { "hooks": ["Hold… hold… LET GO 🫧", "The gaps get tiny 😳", "Most relaxing game… until"], "caption": "Hold to float up, let go to sink. Squeeze through the gaps.", "tags": ["relaxing", "oddlysatisfying"] },
+    "ring-lock": { "hooks": ["Stop it in the zone 🎯", "Every hit makes it faster", "Test your reaction time ⏱️"], "caption": "Tap when the dot is in the zone. Every hit makes it faster.", "tags": ["timing", "reactiontest"] },
+    "puff-fit": { "hooks": ["PERFECT ✨", "Too big = POP 💥", "Inflate it just right 🎈"], "caption": "Hold to inflate, let go to fit. Too big and it pops.", "tags": ["satisfying", "game"] },
+    "sort-drop": { "hooks": ["The bins SWAP 😱", "Sort the colours. Fast.", "Your brain vs. the bins 🧠"], "caption": "Tap left or right to sort the colours… until the bins switch sides.", "tags": ["braingame", "focus"] },
+    "core-guard": { "hooks": ["Block the red, let the stars in ⭐", "One button. Pure panic.", "Protect the core 🔥"], "caption": "One button flips your shield. Block the red, let the stars in.", "tags": ["arcade", "reflex"] },
+    "crate-swing": { "hooks": ["Timing is everything 📦", "Drop it in the basket", "10 in a row? 👀"], "caption": "Drop the crate into the moving basket.", "tags": ["physics", "timinggame"] },
+    "rooftop-hop": { "hooks": ["Double jump saves lives 🏙️", "Don't look down 😰", "Run. Jump. Repeat."], "caption": "Run, jump, double jump. Don't fall off the roofs.", "tags": ["runner", "mobilegame"] }
+  }
+}

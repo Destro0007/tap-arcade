@@ -25,6 +25,8 @@
   var D = Object.assign({}, M.defaults || {}, C.difficulty || {});
   var SLUG = C.slug || "game";
   var COL_W = 400, VIEW_H = 640;
+  // ?bot=1: driven frame by frame by tools/promo.js to record gameplay clips. Sounds are logged, not played.
+  var BOT = /[?&]bot=1/.test(location.search) ? { log: [], frame: 0 } : null;
 
   function $(id) { return document.getElementById(id); }
   function load(k, d) { try { var v = localStorage.getItem(SLUG + ":" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -79,7 +81,7 @@
   // ---------- audio ----------
   var AC = null, master = null, samples = {};
   function audioInit() {
-    if (AC) return;
+    if (AC || BOT) return;
     try {
       AC = new (window.AudioContext || window.webkitAudioContext)();
       master = AC.createGain(); master.connect(AC.destination); applyVolume();
@@ -102,6 +104,7 @@
   }
   // Sound names every mode can use: tap, point, star, die
   function sfx(name, n) {
+    if (BOT) { BOT.log.push([BOT.frame, name, n || 0]); return; }
     if (!AC || store.muted) return;
     try {
       if (samples[name]) {
@@ -147,7 +150,10 @@
     },
     resetCombo: function () { combo = 0; },
     star: function (x, y) { runStars++; score++; sfx("star"); burst(x, y, P.star || "#ffd84d", 12); },
-    die: function () { if (state === "play" && !coverMode) gameOver(); },
+    die: function () {
+      if (BOT) { if (state === "play") { state = "dead"; shake = 14; sfx("die"); } return; }
+      if (state === "play" && !coverMode) gameOver();
+    },
     burst: burst, shake: function (n) { shake = Math.max(shake, n); },
     skinColor: function () { return (skinList()[store.skin] || {}).color || P.player || "#fff"; },
     star5: star5,
@@ -342,6 +348,20 @@
     return;
   }
 
+  if (BOT) {
+    // Deterministic: daily-challenge seed, fixed time steps, no real-time loop.
+    ["menu", "over", "loading", "mute"].forEach(hide);
+    window.__bot = {
+      begin: function () { newRun(true); api.t = 0; BOT.frame = 0; BOT.log = []; held = false; state = "play"; $("hud").classList.remove("hidden"); hintT = 0; },
+      fast: function (dt) { BOT.frame++; api.t += dt; if (state === "play") M.update(dt, api); },
+      step: function (dt) { BOT.frame++; update(dt); },
+      render: draw,
+      press: function (x) { press(x || 0, 0); },
+      release: release,
+      get state() { return state; }, get score() { return score; }, get log() { return BOT.log; },
+    };
+    return;
+  }
   Ads.init().then(function () {
     hide("loading"); Ads.loadingDone(); show("menu");
     requestAnimationFrame(frame);
