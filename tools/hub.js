@@ -26,7 +26,8 @@ const { buildOne } = require("./build");
 const a = args();
 const rel = readJSON(path.join(ROOT, "release.json"));
 const SITE = path.join(ROOT, "site");
-const today = a.date ? new Date(a.date + "T12:00:00Z") : new Date();
+// Days count in India time, so a late-running Action still releases the right game.
+const today = new Date((a.date || new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10)) + "T12:00:00Z");
 const start = new Date(rel.startDate + "T00:00:00Z");
 const daysIn = Math.floor((today - start) / 864e5);
 const released = a.all ? rel.order : rel.order.slice(0, Math.max(0, Math.min(rel.order.length, daysIn + 1)));
