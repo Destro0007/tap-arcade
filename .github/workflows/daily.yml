@@ -1,10 +1,13 @@
-# Publishes site/ to GitHub Pages every day at 06:00 India time (00:30 UTC),
-# so the next game in release.json goes live automatically.
+# Publishes site/ to GitHub Pages every day from 06:00 India time, so the next game
+# in release.json goes live automatically. GitHub often starts scheduled runs hours late
+# (or drops them) when busy, so there are backup times; extra runs just republish the same day.
 # One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
 name: Daily release
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "31 0 * * *"   # 06:01 IST
+    - cron: "17 3 * * *"   # 08:47 IST backup
+    - cron: "47 7 * * *"   # 13:17 IST backup
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -20,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.first_try.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,5 +34,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - id: first_try
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub's Pages service sometimes fails with "Fetching artifact metadata failed".
+      # Wait and try again instead of skipping the day.
+      - if: steps.first_try.outcome == 'failure'
+        run: sleep 90
       - id: deployment
+        if: steps.first_try.outcome == 'failure'
         uses: actions/deploy-pages@v4
